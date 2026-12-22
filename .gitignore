@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & large artifacts (NEVER commit BDD100K images or weights)
+data/
+raw_data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Model weights & exported artifacts
+*.pt
+*.onnx
+*.engine
+*.plan
+*.xml
+*.bin
+models/*
+!models/.gitkeep
+runs/
+*_openvino_model/
+*_tensorrt_model/
+
+# TrackEval checkout & outputs
+TrackEval/
+outputs/*
+!outputs/.gitkeep
+!outputs/benchmarks/.gitkeep
+!outputs/tracking/.gitkeep
+
+# Demo uploads & temporary videos
+demo/uploads/
+*.mp4
+*.avi
+*.mov
+*.mkv
+!assets/sample_clip.mp4
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

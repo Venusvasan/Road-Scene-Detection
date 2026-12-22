@@ -1,0 +1,18 @@
+# BoT-SORT config tuned for BDD100K MOT (5 fps driving video)
+# Uses sparseOptFlow GMC to compensate ego-vehicle camera motion between 5 fps frames.
+
+tracker_type: botsort
+track_high_thresh: 0.45
+track_low_thresh: 0.1
+new_track_thresh: 0.55
+track_buffer: 15          # 15 frames at 5 fps = 3.0 seconds occlusion memory
+match_thresh: 0.85
+fuse_score: True
+
+# Camera motion compensation
+gmc_method: sparseOptFlow
+
+# ReID disabled by default (enable only if ReID weights are configured)
+proximity_thresh: 0.5
+appearance_thresh: 0.25
+with_reid: False

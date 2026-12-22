@@ -1,0 +1,2 @@
+# Placeholder directory for trained weights (.pt) and exported models
+# (*_openvino_model/, *_tensorrt_model/). Ignored by git.
