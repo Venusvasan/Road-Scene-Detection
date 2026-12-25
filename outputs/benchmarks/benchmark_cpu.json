@@ -1,0 +1,96 @@
+{
+  "hardware": {
+    "os": "Windows 10",
+    "python": "3.11.18",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cores": 12,
+    "ram_gb": 15.34,
+    "gpu": "None"
+  },
+  "results": [
+    {
+      "label": "pytorch_fp32",
+      "model_path": "models\\best.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "batch_size": 1,
+      "warmup_runs": 10,
+      "timed_frames": 200,
+      "includes_pre_post": true,
+      "size_mb": 21.46,
+      "p50_ms": 126.57,
+      "p99_ms": 207.94,
+      "mean_ms": 133.0,
+      "fps_p50": 7.9,
+      "fps_mean": 7.52,
+      "breakdown_mean_ms": {
+        "preprocess": 1.72,
+        "inference": 128.72,
+        "postprocess": 1.79
+      }
+    },
+    {
+      "label": "openvino_fp32",
+      "model_path": "models\\exported\\best_openvino_fp32_openvino_model",
+      "device": "cpu",
+      "imgsz": 640,
+      "batch_size": 1,
+      "warmup_runs": 10,
+      "timed_frames": 200,
+      "includes_pre_post": true,
+      "size_mb": 42.77,
+      "p50_ms": 151.43,
+      "p99_ms": 221.22,
+      "mean_ms": 156.02,
+      "fps_p50": 6.6,
+      "fps_mean": 6.41,
+      "breakdown_mean_ms": {
+        "preprocess": 3.98,
+        "inference": 149.68,
+        "postprocess": 1.71
+      }
+    },
+    {
+      "label": "openvino_fp16",
+      "model_path": "models\\exported\\best_openvino_fp16_openvino_model",
+      "device": "cpu",
+      "imgsz": 640,
+      "batch_size": 1,
+      "warmup_runs": 10,
+      "timed_frames": 200,
+      "includes_pre_post": true,
+      "size_mb": 21.57,
+      "p50_ms": 139.62,
+      "p99_ms": 208.22,
+      "mean_ms": 145.06,
+      "fps_p50": 7.16,
+      "fps_mean": 6.89,
+      "breakdown_mean_ms": {
+        "preprocess": 3.9,
+        "inference": 138.87,
+        "postprocess": 1.65
+      }
+    },
+    {
+      "label": "openvino_int8",
+      "model_path": "models\\exported\\best_openvino_int8_openvino_model",
+      "device": "cpu",
+      "imgsz": 640,
+      "batch_size": 1,
+      "warmup_runs": 10,
+      "timed_frames": 200,
+      "includes_pre_post": true,
+      "size_mb": 11.21,
+      "p50_ms": 71.23,
+      "p99_ms": 102.55,
+      "mean_ms": 73.84,
+      "fps_p50": 14.04,
+      "fps_mean": 13.54,
+      "breakdown_mean_ms": {
+        "preprocess": 3.82,
+        "inference": 67.74,
+        "postprocess": 1.64
+      }
+    }
+  ]
+}

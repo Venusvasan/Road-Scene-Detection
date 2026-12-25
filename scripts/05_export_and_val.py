@@ -74,7 +74,8 @@ def export_one(weights: Path, target: str, imgsz: int, cal_yaml: Path, device: s
 
     out_dir.mkdir(parents=True, exist_ok=True)
     if exported_path.is_dir():
-        dest = out_dir / f"{weights.stem}_{target}"
+        suffix = "_openvino_model" if target.startswith("openvino_") else ""
+        dest = out_dir / f"{weights.stem}_{target}{suffix}"
         if dest.exists():
             shutil.rmtree(dest)
         shutil.move(str(exported_path), str(dest))
@@ -94,8 +95,10 @@ def validate_model(model_path: Path, data_yaml: Path, imgsz: int, device: str, s
     val_res = model.val(data=str(data_yaml), split=split, imgsz=imgsz, device=device)
     box = val_res.box
     per_class = {}
+    cls_indices = getattr(box, "ap_class_index", list(range(len(box.ap50))))
     for i, ap50 in enumerate(box.ap50):
-        name = val_res.names.get(i, CLASS_NAMES[i] if i < len(CLASS_NAMES) else str(i))
+        cls_id = int(cls_indices[i])
+        name = val_res.names.get(cls_id, CLASS_NAMES[cls_id] if cls_id < len(CLASS_NAMES) else str(cls_id))
         per_class[name] = {
             "mAP50": round(float(ap50), 4),
             "mAP50_95": round(float(box.ap[i]), 4),

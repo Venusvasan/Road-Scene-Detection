@@ -128,26 +128,64 @@ python scripts/09_infer_openvino_cli.py --model models/exported/best_openvino_in
 streamlit run demo/app.py
 ```
 
-## Results & Benchmarks *(fill only with measured numbers)*
+## Results & Benchmarks *(measured numbers only)*
 
-**Detection & Speed Comparison** (`imgsz=640`, `batch=1`, `warmup=10`, `>=200` real test frames, includes pre/post-processing):
+**Training Summary (Tesla T4, `yolov8s.pt`, 30 epochs, `imgsz=640`, `batch=16`):**
+- Total training time: **3 hrs 29 min** (`12,573 s`) on `140` train videos (`27,831` frames, `325,462` boxes).
+- Validation mAP peaked around **epochs 13–16** (`val mAP@0.5 ≈ 0.324–0.329`, `val mAP@0.5:0.95 ≈ 0.189`), then val loss crept up (`1.07 → 1.09`) while train loss kept dropping (`1.01 → 0.90`). The saved `best.pt` checkpoint was selected rather than epoch 30.
+- Full held-out **test split** (`30` videos, `6,073` frames, `62,649` boxes; note `train` and `motorcycle` had `0` boxes in this random test split, so metrics average over the 6 present classes): **`mAP@0.5 = 0.4571`**, **`mAP@0.5:0.95 = 0.2845`**, Precision `0.5967`, Recall `0.4194`.
 
-| Runtime | Precision | Hardware | mAP@0.5 | mAP@0.5:0.95 | P50 ms | P99 ms | FPS | Size MB |
+**Detection & Speed Comparison (`imgsz=640`, `batch=1`, `warmup=10`, `200` real test frames, includes pre/post-processing):**
+
+> *Accuracy note:* CPU precision comparisons (`PyTorch FP32`, `OpenVINO FP32 / FP16 / INT8`) are evaluated apples-to-apples on the **exact same 600-frame stratified held-out test subset** (20 evenly spaced frames × all 30 test videos). OpenVINO INT8 was calibrated strictly on a **300-image training subset** (zero val/test leakage).
+
+| Runtime | Precision | Hardware | mAP@0.5 | mAP@0.5:0.95 | P50 ms | P99 ms | FPS (mean) | Size MB |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| PyTorch | FP32 | Colab T4 | — | — | — | — | — | — |
-| PyTorch | FP32 | AMD Ryzen 5 5600H | — | — | — | — | — | — |
-| OpenVINO | FP32 | AMD Ryzen 5 5600H | — | — | — | — | — | — |
-| OpenVINO | FP16 | AMD Ryzen 5 5600H | — | — | — | — | — | — |
-| OpenVINO | INT8 | AMD Ryzen 5 5600H | — | — | — | — | — | — |
+| PyTorch | FP32 | Tesla T4 *(full 6,073 test)* | 0.4571 | 0.2845 | — | — | — | 21.46 |
+| PyTorch | FP32 | AMD Ryzen 5 5600H *(test_600)* | 0.4643 | 0.2872 | 126.57 | 207.94 | 7.52 | 21.46 |
+| OpenVINO | FP32 | AMD Ryzen 5 5600H *(test_600)* | 0.4717 | 0.2900 | 151.43 | 221.22 | 6.41 | 42.77 |
+| OpenVINO | FP16 | AMD Ryzen 5 5600H *(test_600)* | 0.4718 | 0.2896 | 139.62 | 208.22 | 6.89 | 21.57 |
+| **OpenVINO** | **INT8** | **AMD Ryzen 5 5600H *(test_600)*** | **0.4666** | **0.2854** | **71.23** | **102.55** | **13.54** | **11.21** |
 | TensorRT (optional) | FP16 | NVIDIA T4 | — | — | — | — | — | — |
 | TensorRT (optional) | INT8 | NVIDIA T4 | — | — | — | — | — | — |
 
-**Tracking Evaluation (Held-out 30 Test Videos, 5 fps):**
+**Key Takeaways:**
+- **OpenVINO INT8 on AMD Ryzen 5 5600H** delivers a **`1.80×` speedup over PyTorch FP32** (`7.52 → 13.54 FPS`, **`2.11×` over OpenVINO FP32**), cuts **P99 latency in half** (`207.94 → 102.55 ms`), shrinks model size from `21.46 MB` (`42.77 MB` OV FP32) to **`11.21 MB`**, and drops only **`0.0018` `mAP@0.5:0.95`** vs PyTorch FP32 (`-0.0046` vs OV FP32).
+- On a non-Intel **AMD Zen 3** CPU (no AVX-512/AMX), OpenVINO FP32/FP16 alone ran slightly slower than PyTorch CPU — **INT8 quantization** is what unlocked the speedup.
+- **Pure OpenVINO Runtime CLI (zero PyTorch/Ultralytics):** `75` frames of `b1d22ed6-f1cac061` ran at **`70.40 ms` P50**, **`131.42 ms` P99**, **`13.29 FPS`** (`~2.65×` real-time for BDD100K's 5 fps video).
+- **End-to-end Detection + ByteTrack (OpenVINO INT8, CPU):** `78.08 ms` P50 (`~12.8 FPS` median; ByteTrack adds only `~6.8 ms` over detection-only).
 
-| Tracker | Config | HOTA | MOTA | IDF1 | ID Switches | End-to-End FPS |
-|---|---|---:|---:|---:|---:|---:|
-| ByteTrack | `bytetrack.yaml` | — | — | — | — | — |
-| BoT-SORT | `botsort.yaml` | — | — | — | — | — |
+**Per-Class Test Accuracy (`test_600` stratified subset, 6 present classes):**
+
+| Class | PyTorch FP32 mAP@0.5 | OpenVINO INT8 mAP@0.5 | PyTorch FP32 mAP@0.5:0.95 | OpenVINO INT8 mAP@0.5:0.95 |
+|---|---:|---:|---:|---:|
+| car | 0.7256 | 0.7239 | 0.4899 | 0.4815 |
+| bus | 0.5722 | 0.5592 | 0.4214 | 0.4021 |
+| pedestrian | 0.5425 | 0.5392 | 0.2750 | 0.2755 |
+| bicycle | 0.3761 | 0.3948 | 0.1981 | 0.2014 |
+| rider | 0.2950 | 0.2939 | 0.1430 | 0.1481 |
+| truck | 0.2744 | 0.2889 | 0.1960 | 0.2037 |
+
+**Tracking Evaluation (Official TrackEval BDD100K, 30 Held-Out Test Videos, 6,073 Frames, 60,015 GT Boxes, 2,461 GT Tracks, 5 fps):**
+
+Evaluated with **OpenVINO INT8** on `AMD Ryzen 5 5600H` (fresh tracker state per video, `cls_comb_det_av` detection-weighted overall metrics):
+
+| Tracker | Config | HOTA | MOTA | IDF1 | ID Switches | End-to-End FPS | ms/frame |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ByteTrack | `bytetrack.yaml` | 41.15 | 38.32 | 48.24 | 2,516 | **12.23** | **81.76** |
+| **BoT-SORT** | **`botsort.yaml`** | **48.82** | **45.57** | **57.04** | **1,349** | 9.86 | 101.39 |
+
+**Per-Category Tracking Breakdown (`ByteTrack` → `BoT-SORT`):**
+
+| Category | HOTA | MOTA | IDF1 | ID Switches |
+|---|---:|---:|---:|---:|
+| `car` *(47,834 GT boxes)* | 44.46 → **52.79** | 44.59 → **52.11** | 52.86 → **62.24** | 1,976 → **959** (−51.5%) |
+| `pedestrian` *(7,696 GT boxes)* | 18.55 → **25.13** | 12.84 → **22.47** | 21.09 → **31.56** | 473 → **312** (−34.0%) |
+
+**Key Tracking Finding:**
+- **BoT-SORT cuts ID switches by `46.4%`** (`2,516 → 1,349`), boosts **HOTA by `+7.67`**, **MOTA by `+7.25`**, and **IDF1 by `+8.80`** at a cost of only **`+19.6 ms/frame`** (still **`~2×` real-time** for BDD100K's 5 fps video).
+- Because BDD100K is captured from a moving dashcam at **5 fps** (200 ms between frames vs. 33 ms at 30 fps), **sparse optical flow camera motion compensation (GMC)** in BoT-SORT dramatically outperforms ByteTrack's constant-velocity-only matching.
+- Pedestrian tracking lags cars primarily due to **lower detection recall** on small/distant/shadowed pedestrians (`25.2%–32.9%` CLR recall vs. `54.7%–59.4%` for cars).
 
 ## Reusing This Pipeline for Factory Safety (PPE)
 

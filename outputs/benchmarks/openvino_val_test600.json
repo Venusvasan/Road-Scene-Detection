@@ -1,0 +1,146 @@
+{
+  "eval_split": "test_600_stratified (20 frames x 30 held-out test videos)",
+  "imgsz": 640,
+  "hardware": {
+    "os": "Windows 10",
+    "python": "3.11.18",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cores": 12,
+    "ram_gb": 15.34,
+    "gpu": "None"
+  },
+  "models": {
+    "pytorch_fp32": {
+      "size_mb": 21.46,
+      "mAP50": 0.4643,
+      "mAP50_95": 0.2872,
+      "precision": 0.5985,
+      "recall": 0.4264,
+      "per_class": {
+        "pedestrian": {
+          "mAP50": 0.5425,
+          "mAP50_95": 0.275
+        },
+        "rider": {
+          "mAP50": 0.295,
+          "mAP50_95": 0.143
+        },
+        "car": {
+          "mAP50": 0.7256,
+          "mAP50_95": 0.4899
+        },
+        "truck": {
+          "mAP50": 0.2744,
+          "mAP50_95": 0.196
+        },
+        "bus": {
+          "mAP50": 0.5722,
+          "mAP50_95": 0.4214
+        },
+        "bicycle": {
+          "mAP50": 0.3761,
+          "mAP50_95": 0.1981
+        }
+      }
+    },
+    "openvino_fp32": {
+      "size_mb": 42.77,
+      "mAP50": 0.4717,
+      "mAP50_95": 0.29,
+      "precision": 0.6023,
+      "recall": 0.4327,
+      "per_class": {
+        "pedestrian": {
+          "mAP50": 0.5408,
+          "mAP50_95": 0.2743
+        },
+        "rider": {
+          "mAP50": 0.3138,
+          "mAP50_95": 0.1642
+        },
+        "car": {
+          "mAP50": 0.7272,
+          "mAP50_95": 0.4846
+        },
+        "truck": {
+          "mAP50": 0.2898,
+          "mAP50_95": 0.2045
+        },
+        "bus": {
+          "mAP50": 0.5703,
+          "mAP50_95": 0.4166
+        },
+        "bicycle": {
+          "mAP50": 0.3887,
+          "mAP50_95": 0.196
+        }
+      }
+    },
+    "openvino_fp16": {
+      "size_mb": 21.57,
+      "mAP50": 0.4718,
+      "mAP50_95": 0.2896,
+      "precision": 0.6018,
+      "recall": 0.4342,
+      "per_class": {
+        "pedestrian": {
+          "mAP50": 0.541,
+          "mAP50_95": 0.2744
+        },
+        "rider": {
+          "mAP50": 0.313,
+          "mAP50_95": 0.1634
+        },
+        "car": {
+          "mAP50": 0.7274,
+          "mAP50_95": 0.4846
+        },
+        "truck": {
+          "mAP50": 0.2897,
+          "mAP50_95": 0.2043
+        },
+        "bus": {
+          "mAP50": 0.5703,
+          "mAP50_95": 0.4143
+        },
+        "bicycle": {
+          "mAP50": 0.3891,
+          "mAP50_95": 0.1965
+        }
+      }
+    },
+    "openvino_int8": {
+      "size_mb": 11.21,
+      "mAP50": 0.4666,
+      "mAP50_95": 0.2854,
+      "precision": 0.6052,
+      "recall": 0.4235,
+      "per_class": {
+        "pedestrian": {
+          "mAP50": 0.5392,
+          "mAP50_95": 0.2755
+        },
+        "rider": {
+          "mAP50": 0.2939,
+          "mAP50_95": 0.1481
+        },
+        "car": {
+          "mAP50": 0.7239,
+          "mAP50_95": 0.4815
+        },
+        "truck": {
+          "mAP50": 0.2889,
+          "mAP50_95": 0.2037
+        },
+        "bus": {
+          "mAP50": 0.5592,
+          "mAP50_95": 0.4021
+        },
+        "bicycle": {
+          "mAP50": 0.3948,
+          "mAP50_95": 0.2014
+        }
+      }
+    }
+  }
+}

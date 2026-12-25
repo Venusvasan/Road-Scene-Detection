@@ -44,6 +44,7 @@ def main() -> None:
     from ultralytics import YOLO
 
     model = YOLO(args.model)
+    project_path = str(Path(args.project).resolve())
     train_results = model.train(
         data=str(args.data),
         epochs=args.epochs,
@@ -51,7 +52,7 @@ def main() -> None:
         batch=args.batch,
         device=args.device,
         workers=args.workers,
-        project=args.project,
+        project=project_path,
         name=args.name,
         seed=args.seed,
         plots=True,
@@ -70,8 +71,10 @@ def main() -> None:
 
     per_class = {}
     box = val_res.box
+    cls_indices = getattr(box, "ap_class_index", list(range(len(box.ap50))))
     for i, ap50 in enumerate(box.ap50):
-        name = val_res.names.get(i, CLASS_NAMES[i] if i < len(CLASS_NAMES) else str(i))
+        cls_id = int(cls_indices[i])
+        name = val_res.names.get(cls_id, CLASS_NAMES[cls_id] if cls_id < len(CLASS_NAMES) else str(cls_id))
         per_class[name] = {
             "mAP50": round(float(ap50), 4),
             "mAP50_95": round(float(box.ap[i]), 4),

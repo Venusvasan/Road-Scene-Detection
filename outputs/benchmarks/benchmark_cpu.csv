@@ -1,0 +1,5 @@
+label,device,imgsz,batch_size,timed_frames,p50_ms,p99_ms,mean_ms,fps_p50,fps_mean,size_mb
+pytorch_fp32,cpu,640,1,200,126.57,207.94,133.0,7.9,7.52,21.46
+openvino_fp32,cpu,640,1,200,151.43,221.22,156.02,6.6,6.41,42.77
+openvino_fp16,cpu,640,1,200,139.62,208.22,145.06,7.16,6.89,21.57
+openvino_int8,cpu,640,1,200,71.23,102.55,73.84,14.04,13.54,11.21

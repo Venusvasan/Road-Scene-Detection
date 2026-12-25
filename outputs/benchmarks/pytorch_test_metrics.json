@@ -1,0 +1,45 @@
+{
+  "weights": "/kaggle/working/Road-Scene-Detection/runs/detect/runs/detect/bdd_mot_yolov8s/weights/best.pt",
+  "imgsz": 640,
+  "split": "test",
+  "hardware": {
+    "os": "Linux 6.18.67+",
+    "python": "3.13.16",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cores": 4,
+    "ram_gb": 31.35,
+    "gpu": "Tesla T4"
+  },
+  "overall": {
+    "mAP50": 0.4571,
+    "mAP50_95": 0.2845,
+    "precision": 0.5967,
+    "recall": 0.4194
+  },
+  "per_class": {
+    "pedestrian": {
+      "mAP50": 0.5507,
+      "mAP50_95": 0.2763
+    },
+    "rider": {
+      "mAP50": 0.2563,
+      "mAP50_95": 0.1208
+    },
+    "car": {
+      "mAP50": 0.7272,
+      "mAP50_95": 0.4902
+    },
+    "truck": {
+      "mAP50": 0.2792,
+      "mAP50_95": 0.1986
+    },
+    "bus": {
+      "mAP50": 0.5798,
+      "mAP50_95": 0.4371
+    },
+    "train": {
+      "mAP50": 0.3495,
+      "mAP50_95": 0.1843
+    }
+  }
+}
